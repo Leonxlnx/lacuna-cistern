@@ -8,3 +8,13 @@ out/%.tri: world/%.py world/geo.py
 	python3 -m world.geo $*
 scene: $(foreach part,$(PARTS),out/$(part).tri)
 .PHONY: all scene
+
+out/pillars.tri: world/vaults.py
+.PHONY: check blend film
+check: all
+	python3 tools/verify.py geometry
+	python3 choice/draw.py
+film: all
+	tools/render 1280 1 0 Lacuna
+blend: all
+	blender -b -t 2 -P tools/blender_scene.py

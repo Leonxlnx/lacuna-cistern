@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Optional Debian 13 amd64 fallback for machines with the runtime but no headers.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+[[ -e /usr/include/embree4/rtcore.h || -e .deps/usr/include/embree4/rtcore.h ]] && exit 0
+if [[ $(dpkg-query -W -f='${Version}' libembree4-4:amd64) != '4.3.3+dfsg-1' ]]; then
+    echo 'Install matching Embree 4 development headers and runtime.' >&2
+    exit 1
+fi
+mkdir -p .deps
+curl --fail --location --retry 2 -o .deps/embree.deb \
+    'https://deb.debian.org/debian/pool/main/e/embree/libembree-dev_4.3.3+dfsg-1_amd64.deb'
+echo '674a8b3d1a00612f46730da29f4cc146267b4917bbf0242113d0568429e78726  .deps/embree.deb' | sha256sum --check
+dpkg-deb -x .deps/embree.deb .deps
