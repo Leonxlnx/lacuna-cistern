@@ -1,0 +1,8 @@
+#!/bin/bash
+set -eo pipefail
+w=${1:-736}
+h=$((w*7/16))
+s=${2:-1}
+q=${3:-0}
+step=${4:-48}
+NO_FADE=1 out/lacuna "$w" "$h" "$s" 0 960 "$step" "$q" | ffmpeg -loglevel error -y -f rawvideo -s ${w}x${h} -pix_fmt rgb24 -i - -start_number 0 out/p%d.png
