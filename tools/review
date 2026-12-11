@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# One decoded frame from each shot, letterboxed as a small proof sheet.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+file=${1:-out/Lacuna.mp4}
+mkdir -p out
+ffmpeg -v error -y -i "$file" -an \
+ -vf "select='eq(n,61)+eq(n,128)+eq(n,228)+eq(n,377)+eq(n,526)+eq(n,674)+eq(n,744)+eq(n,861)',scale=768:336:flags=lanczos,tile=2x4:margin=12:padding=8:color=0x0b1214" \
+ -frames:v 1 out/Shots.png
+ffmpeg -nostats -hide_banner -i "$file" -vn -af ebur128=peak=true -f null - 2>&1 |tail -12

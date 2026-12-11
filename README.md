@@ -84,3 +84,15 @@ python3 -u tools/master.py
 This is a long render. The queue first samples one frame from each shot for review. It then completes the intervening frames, generates `out/Lacuna-4K.mp4` and checks playback. Each exposure starts with twelve samples per pixel. The integrator adds pairs of new samples until the frame has consumed 360 CPU seconds in ray sampling. Across 960 frames this is at least 96 CPU hours, or at least 24 hours on the four rendering threads of the reference machine. Sampling time excludes sleeping and machine suspension. Encoding and quality checks are additional work. This is a render budget, separate from time spent on design and implementation.
 
 Allow around 20 GB for frame storage. The queue saves lossless frames, SHA-256 checksums, timing and sample counts under `out/master/`. Re-running it checks the queue lock and resumes missing frames. Keep the same source revision while rendering. To render a changed scene, move the previous master cache and finished MP4 to a separate directory first.
+
+## Inspect a release
+
+In a checkout containing the film and editable scene, run these checks to reopen the project, check the eight camera cuts and packed audio, and decode the screening copy. The last command builds a proof sheet in `out/Shots.png` and measures the encoded soundtrack.
+
+```sh
+blender -b film/Lacuna.blend --python-exit-code 1 -t 2 -P tools/check_blend.py
+python3 tools/verify.py movie film/Lacuna.mp4
+tools/review film/Lacuna.mp4
+```
+
+Files in `film/` are delivery copies. All rebuilds write to `out/`, leaving those copies untouched.
