@@ -74,6 +74,37 @@ inline float caustic(V p){
  return sq(sat(1.f-abs(c-.47f)*11.f))+.4f*sq(sat(1.f-abs(noise(q*1.61f+.8f)-.53f)*14));
 }
 int quality=0;
+
+// Indirect diffuse radiance from the first surface along a cosine-weighted ray.
+// The scene's low frequency ambient term accounts for later bounces.
+inline V bounced(V ro, V rd){
+ float dist=rd.z<-.001f?min(7.f,-ro.z/rd.z):7.f;
+ H surface=hit(ro,rd,dist);
+ if(!surface.f)return rd.z<-.001f&&dist<7 ? V(.013,.062,.060):V(.034,.051,.07);
+ V p=surface.p,n=surface.n;
+ auto &f=*surface.f;
+ V tint=linear({float(f.r),float(f.g),float(f.b)});
+ if(f.kind==glow||f.kind==flame)return tint*1.52f;
+ V flux(.026,.034,.045);
+ for(V hole:holes){
+   V v=hole-p;
+   float rr=len2(v);
+   if(rr>200)continue;
+   flux+=skylight*(sq(sat(1-rr/200))*18.f/(rr+4)*sat(dot(n,norm(v))));
+   if(len2(v-slope*v.z)<2.95f&&dot(n,sun)>0&&visible(p+surface.geom*.0025f,sun,14))
+       flux+=sunColor*(dot(n,sun)*1.28f);
+ }
+ for(const Light &light:lightGrid[tile(p)]){
+   V d=light.pos-p;
+   float rr=len2(d);
+   if(rr>25.f)continue;
+   flux+=light.color*(light.power/(rr+.15f)*(.18f+.36f*sat(dot(n,norm(d)))));
+ }
+ // Limit the influence of occasional very bright hits before accumulation.
+ V c=tint*flux;
+ return c*(1.f/(1.f+lum(c)*1.5f));
+}
+
 inline V shade(H h,V d,uint32_t& seed,bool secondary){
  Mat a=finish(h);
  V n=a.n,p=h.p,ro=p+h.geom*.0025f;
@@ -92,6 +123,11 @@ inline V shade(H h,V d,uint32_t& seed,bool secondary){
    V wi=norm(l);
    float vis=fall*fall*51.f/(rr+4);
    float facing=sat(.39f+.61f*dot(n,wi));
+   if(quality>=2&&vis>.044f&&facing>.08f){
+      float a=2*PI*rng(seed),r=1.58f*sqrtf(rng(seed));
+      V point=l+V(r*cosf(a),r*sinf(a),.44f);
+      if(!visible(ro,norm(point),sqrtf(len2(point))))vis*=.42f;
+   }
    flux+=skylight*(vis*(.058f+.71f*facing));
    if(a.shine>.08f||vis>.55f)radiance+=skylight*brdf(a,-d,wi,min(.75f,1.75f/sqrtf(rr)))*vis*.57f;
    V patch=hole-slope*hole.z-p;
@@ -120,7 +156,11 @@ inline V shade(H h,V d,uint32_t& seed,bool secondary){
     float visibility=(dist<.32f||attenuation<.027f||visible(ro,ray,dist-max(.19f,l.radius*1.6f)))?1.f:.14f;
     radiance+=l.color*brdf(a,-d,dir,min(.85f,l.radius/dist))*(attenuation*visibility);
  }
- if(quality>0){
+ if(quality>=2){
+   V ray=norm(h.n+randomDir(seed));
+   V indirect=bounced(ro,ray);
+   flux=flux*(visible(ro,ray,1.28f)?.86f:.37f)+indirect*.41f;
+ }else if(quality>0){
    V ray=norm(h.n+randomDir(seed));
    if(!visible(ro,ray,1.28f))flux*=.27f;
  }
@@ -128,10 +168,11 @@ inline V shade(H h,V d,uint32_t& seed,bool secondary){
  V result=a.base*flux+radiance;
  if(k==gold||k==brass||k==bronze||k==water){
     V dir=reflect(d,n);
+    if(quality>=2)dir=norm(dir+randomDir(seed)*sq(a.rough)*.62f);
     float rim=sq(1-sat(-dot(d,n)));
     float high=sq(sat(dir.z));
     V env=mix(V(.018,.083,.086),V(.21,.25,.31),high);
-    if(!secondary && (k==gold||k==brass||k==water)){
+    if(!secondary && (k==gold||k==brass||k==water||quality>=2)){
         H b=hit(ro,dir,32);
         if(b.f&&b.f->kind!=water){
            V reflected=shade(b,dir,seed,true);
