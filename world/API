@@ -1,0 +1,21 @@
+In world/<yourfile>.py:
+from world.geo import *
+def build():
+    ...
+# math * is included. Each function adds geometry to current scene. Tuples, lists or numpy vecs accepted. All surfaces two sided, normals face viewer, no winding required (but prefer outward).
+# material argument m must be a tuple: use the following function:
+m = mat('stone','#cc9966') # kind and sRGB hex or rgb 0..255 tuple. Can create on fly. Types:
+# stone (worn limestone), marble (polished subtle vein), brick (rough clay), plaster, granite, moss, leaf, wood (grain along longest axis of face, or vertical), iron, bronze (patina), brass (little patina), gold (shiny), cloth, rope, ceramic, water (semi-transparent sparkling stream), flame (bright emission), glow (softer emission), plain (matte)
+# calls:
+tri(a,b,c,m)
+quad(a,b,c,d,m) # vertices in perimeter order
+mesh(verts,faces,m,smooth=False) # indexed polygon faces, consistent winding needed if smooth. m one material or LIST of materials per face
+box(center,size,m,angle=0,bevel=0) # size FULL (dx,dy,dz), angle around Z radians
+cyl(a,b,r,m,n=12,r2=None,caps=True) # endpoints, r2 optional end radius
+tube(points,r,m,n=8,closed=False,caps=True) # circular sweep. r scalar or list
+sphere(center,r,m,n=12,rings=6) # r scalar OR (rx,ry,rz)
+lathe(center,profile,m,n=32,angle=0) # list of (radius,z) relative to center, NO caps, m one or LIST per profile segment
+torus(center,major,minor,m,n=32,k=8,normal=(0,0,1))
+light(pos,color,power,radius=0.1) # color same as mat, power ~1 for candle, 8 lantern (inverse square at 1 metre, white diffuse scene exposure 1.0 at incident=1). Merge groups where feasible.
+# helpers add(a,b),sub(a,b),mul(a,scalar),dot(a,b),cross(a,b),norm(a) [returns unit vector], length(a)
+# test via python3 -m world.geo <yourfile without .py> (I'll set up). cwd /workspace/film
