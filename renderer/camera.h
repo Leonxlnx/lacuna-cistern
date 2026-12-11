@@ -33,8 +33,8 @@ Camera frame(float t){
     return {mix(V(-1.73,-16,.86),V(1.95,-9.6,2.12),u),V(0,0,3.10),67+u*14,.91f,0,.02};
  }
  if(t<26){
-    float u=ease((t-20)/6),a=-2.27f+1.73f*u;
-    return {V(cosf(a)*4.72f,sinf(a)*4.72f,2.29f+u*1.17f),V(0,0,4.52),60,.86,0,.032};
+    float u=ease((t-20)/6),a=-1.87f+1.48f*u;
+    return {V(cosf(a)*4.72f,sinf(a)*4.72f,2.21f+u*1.33f),V(0,0,4.52),60,.86,0,.032};
  }
  if(t<30){
    float u=ease((t-26)/4);

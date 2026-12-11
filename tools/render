@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# Resumable per-shot renderer. Uses lossless concatenation after encoding each shot.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+w=${1:-1280}
+spp=${2:-1}
+quality=${3:-0}
+name=${4:-Lacuna}
+h=$((w*7/16))
+[[ $((w%32)) == 0 && $w -ge 320 && $spp -gt 0 ]] || exit 2
+make -j2
+python3 tools/verify.py geometry
+id=$(sha256sum renderer/* world/*.py tools/render | sha256sum | cut -c1-10)
+root="out/${name}_${w}_${spp}_${quality}_${id}"
+mkdir -p "$root"
+cp out/lacuna "$root/engine.tmp"
+mv "$root/engine.tmp" "$root/engine"
+cuts=(0 96 192 288 480 624 720 792 960)
+: > "$root/concat.txt"
+for ((i=0;i<8;i++)); do
+    a=${cuts[i]}
+    b=${cuts[i+1]}
+    clip=$root/${i}.mp4
+    echo "file '$i.mp4'" >> "$root/concat.txt"
+    if [[ -f $clip ]]; then
+        python3 tools/verify.py block "$clip" "$a" "$((b-a))" && continue
+    fi
+    echo "Rendering $a–$((b-1))  $(date -u)"
+    "$root/engine" "$w" "$h" "$spp" "$a" "$b" 1 "$quality" 2>"$root/$i.log" |
+        ffmpeg -y -v error -f rawvideo -video_size "${w}x${h}" -pixel_format rgb24 -framerate 24 -i pipe:0 \
+        -vf scale=out_color_matrix=bt709:flags=accurate_rnd+full_chroma_int,format=yuv420p \
+        -colorspace bt709 -color_trc bt709 -color_primaries bt709 -c:v libx264 -preset fast -crf 15 -threads 3 "$root/$i.tmp.mp4"
+    python3 tools/verify.py block "$root/$i.tmp.mp4" "$a" "$((b-a))"
+    mv "$root/$i.tmp.mp4" "$clip"
+done
+ffmpeg -v error -y -f concat -safe 0 -i "$root/concat.txt" -i audio/mix.wav \
+    -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 256k -movflags +faststart \
+    -metadata title="Lacuna" -metadata comment="$(cat audio/credit.txt)" "$root/mux.mp4"
+python3 tools/verify.py movie "$root/mux.mp4"
+mv "$root/mux.mp4" "out/$name.mp4"
+echo "Verified out/$name.mp4 at $(date -u)"

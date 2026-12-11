@@ -113,7 +113,14 @@ def sphere(center,r,m,n=12,rings=6):
         a=pi*(j/rings-.5);c,s=cos(a),sin(a)
         row=[add(center,(rx*c*x,ry*c*y,rz*s)) for x,y in ring(n)]
         ns=[norm((c*x/max(rx,1e-8),c*y/max(ry,1e-8),s/max(rz,1e-8))) for x,y in ring(n)]
-        if j: join(last,row,ln,ns,m)
+        if j==1:
+            for i in range(n):
+                emit(last[i-1],row[i],row[i-1],ln[i-1],ns[i],ns[i-1],m)
+        elif j==rings:
+            for i in range(n):
+                emit(last[i-1],last[i],row[i],ln[i-1],ln[i],ns[i],m)
+        elif j:
+            join(last,row,ln,ns,m)
         last,ln=row,ns
 def lathe(center,profile,m,n=32,angle=0):
     cs=ring(n) if angle==0 else [(cos(tau*i/n+angle),sin(tau*i/n+angle)) for i in range(n)]

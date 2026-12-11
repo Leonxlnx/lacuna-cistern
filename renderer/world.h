@@ -48,6 +48,7 @@ struct I3{unsigned a,b,c;};
 void append(const string &name){
  string path="out/"+name;
  ifstream in(path+".tri",ios::binary|ios::ate);
+ if(!in&&getenv("PARTIAL_SCENE"))return;
  if(!in)throw runtime_error("Missing "+path);
  size_t size=in.tellg();in.seekg(0);
  Part &p=parts.emplace_back();p.name=name;p.faces.resize(size/sizeof(Face));

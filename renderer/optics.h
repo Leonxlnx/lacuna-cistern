@@ -133,3 +133,45 @@ V grade(V a,float radius,float grain){
  a+=V(.009,.013,.018)+V(grain*.014f);
  return a;
 }
+
+// Reproject the last exposure to the new focal plane. Clamp its colour to
+// this exposure's neighbourhood to reject disocclusion and moving glints.
+struct History {
+ vector<V> hdr;
+ vector<float> z;
+ Camera prev;
+ int last=-2;
+ void integrate(Camera c,int f,float jx,float jy,int samples){
+   if(last+1==f&&f!=96&&f!=192&&f!=288&&f!=480&&f!=624&&f!=720&&f!=792){
+     float amount=samples==1?.76f:samples<=4?.58f:.28f;
+     float scale=2.f/(W*c.focal),old=.5f*W*prev.focal;
+     #pragma omp parallel for
+     for(int y=0;y<Ht;y++)for(int x=0;x<W;x++){
+       int i=y*W+x;
+       V current=img[i];
+       temp[i]=current;
+       V offset=(c.eye-prev.eye)+(c.f+c.x*((x+jx-W*.5f)*scale)+c.y*((Ht*.5f-y-jy)*scale))*zdepth[i];
+       float dz=dot(offset,prev.f);
+       if(dz<.1f)continue;
+       float u=.5f*(W-1)+old*dot(offset,prev.x)/dz;
+       float v=.5f*(Ht-1)-old*dot(offset,prev.y)/dz;
+       if(u<0||u>=W-1||v<0||v>=Ht-1)continue;
+       int q=int(v)*W+int(u);
+       if(fabsf(z[int(v+.5f)*W+int(u+.5f)]-dz)>.09f*dz)continue;
+       V lastColor=mix(mix(hdr[q],hdr[q+1],fract(u)),mix(hdr[q+W],hdr[q+W+1],fract(u)),fract(v));
+       float mean=0,second=0;
+       for(int a=-1;a<=1;a++)for(int b=-1;b<=1;b++){
+         float g=lum(img[indexXY(x+a,y+b)]);
+         mean+=g;second+=sq(g);
+       }
+       mean/=9;
+       float margin=sqrtf(max(0.f,second/9-sq(mean)))*1.36f+.003f;
+       float brightness=lum(lastColor);
+       lastColor*=clamp(brightness,mean-margin,mean+margin)/(brightness+.00001f);
+       temp[i]=mix(current,lastColor,amount);
+     }
+     img.swap(temp);
+   }
+   hdr=img;z=zdepth;prev=c;last=f;
+ }
+};
