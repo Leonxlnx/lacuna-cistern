@@ -10,6 +10,12 @@ figure[data-edge=true] i{display:none}
 #compare button{font-size:.92em;line-height:1.45}
 #help{padding-top:14px;font-size:.92em}
 @media(max-width:680px){#compare [role=group]{gap:.8em}#compare button{font-size:13px}}
+.plates{margin-top:42px;padding-top:10px;border-top:1px solid var(--line)}
+.plates h2,.plates h3{font:400 27px Georgia,serif;color:var(--ink);margin:18px 0 8px}
+.plates h3{font-size:21px;color:var(--metal);margin:12px 0 6px}
+.plates>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 16px;margin:20px 0 54px}
+.plates article img{display:block;width:100%;height:auto;max-width:864px}
+@media(max-width:850px){.plates>div{grid-template-columns:1fr}}
 </style>
 <section id="compare" aria-label="Compare editions">
 <div role="group" aria-label="Show edition">

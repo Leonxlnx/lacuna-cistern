@@ -2,9 +2,15 @@
 
 An empty skiff drifts beneath a Roman vault. Beyond it, six lions pour water from a clock that measures the movement of the heavens.
 
-![The astronomical fountain between two columns](docs/atrium.jpg)
+![The Opus fountain, lamps and loggias](docs/opus-377.jpg)
 
 **A 40-second film in eight shots** · 24 frames per second · 48 kHz stereo
+
+## Opus edition
+
+The [latest scene](opus/README.md) contains 15,837,320 modeled triangles. Its ten new sets include a clock with fourteen independently driven wheels, a submerged mosaic, a water garden, a pair of arcaded galleries and a decorated skiff. All eight cameras follow the same paths across the three editions. The Opus project, review film and 4K master are built in `out/`. The cover above is a 1536 × 672 camera study.
+
+## Original edition
 
 The [screening copy](film/Lacuna.mp4) plays without Blender. Open [the editable scene](film/Lacuna.blend) in Blender 4.3 or later to explore. Press **Shift + Left Arrow** to return to the water gate and **Space** to play. Use **Numpad 0** to exit the camera and **Shift + `** to fly. The packed scene also contains the soundtrack. The source-only archive omits both binaries.
 

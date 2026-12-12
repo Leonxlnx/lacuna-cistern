@@ -1,6 +1,7 @@
 """Portable matched-camera comparison. Prefer the sampled 4K stills."""
 from pathlib import Path
 import json
+from base64 import b64encode
 import sys
 import zipfile
 import os
@@ -20,6 +21,26 @@ notes=[
     (128,'Aisle','Ferns and flowers follow the waterline. The lamps reflect in the water behind them.'),
     (861,'Retreat','Arcades extend along both sides of the hall. Follow the line of the arches into the distance.'),
 ]
+
+
+def details():
+    plates=[
+        ('gearwork','Polar drive','Two trains of enamelled gear wheels travel with the outer cage.'),
+        ('fringe','Woven border','Fine threads cross the skiff rail, above the waterline.'),
+        ('dolphin','Marble carving','A carved dolphin carries the shell under the fountain rim.'),
+        ('tesserae','Vault mosaic','Small glass and stone tiles follow the curve of the skylight.'),
+    ]
+    if not all(Path('out/opus',title+'.png').is_file() for title,_,_ in plates):
+        return ''
+    cards=[]
+    for title,heading,caption in plates:
+        p=Path('out/opus',title+'.png')
+        pic='data:image/png;base64,'+b64encode(p.read_bytes()).decode('ascii')
+        cards.append(f'<article><img src="{pic}" alt="{heading}"><h3>{heading}</h3><p>{caption}</p></article>')
+    opening="""<section class="plates"><h2>Opus in detail</h2>
+<p>Four close views, ray traced at 24 samples per pixel. Each shows an 864 × 504 window of a 6144 × 2688 camera frame.</p>
+<div>"""
+    return opening+''.join(cards)+'</div></section>'
 
 
 def build():
@@ -47,7 +68,7 @@ def build():
               .replace('Shot comparison','Cinema &nbsp; / &nbsp; Opus')
               .replace('value="42"','value="30"').replace('--split:42%','--split:30%')
               .replace('main{width:min(94vw,1536px);','main{width:min(94vw,2000px);'))
-        controls=Path('opus/inspect.html').read_text()
+        controls=Path('opus/inspect.html').read_text()+details()
         script=Path('opus/inspect.js').read_text()
         html=html.replace('<p>Drag across the shot or use the arrow keys to move the divider.</p>',controls)
         html=html.replace('select(0);', script+'\nselect(0);')
