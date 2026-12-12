@@ -35,6 +35,22 @@ out/cinema/lacuna 1280 560 12 377 378 1 2 | \
 python3 tools/verify.py still out/cinema/test.png
 ```
 
+## Editable Blender scene
+
+After building the common and cinema geometry, run the following command with Blender 4.3.2 and the same compiler and Embree headers used by the film renderer.
+
+```sh
+tools/build-cinema-blend
+```
+
+Open `out/Lacuna-Cinema.blend`. The project opens on the fountain reveal. Press **Shift + Left Arrow** to return to the opening shot and **Space** to play. The timeline runs from 1 to 960, so Blender frame 378 shows the film's frame 377. Use **Numpad 0** to leave the camera view.
+
+Collection 07 holds the courtyard and canopy. Collection 08 holds the jets, droplets and basin. Select the fountain water to edit its absolute shape keys. The reservoir plane has a Geometry Nodes modifier for the five long waves. The eight cameras include the revised focus pull toward the skiff and the shortened focus distance for the armillary. The lantern is parented to the animated boat.
+
+The [flow exporter](../tools/export_flow.cpp) evaluates the same water geometry as the film at the opening of each exposure. It checks welded vertices for separation and rejects collapsed triangles. The [scene builder](../tools/cinema_scene.py) packs those poses and the soundtrack into a single file. Keep `out/editing/flow.bin` for the [verification script](../tools/check_cinema.py) during the rebuild. The Blender file itself can move independently.
+
+Cycles uses [editable node materials](../tools/cinema_surfaces.py). Its surface detail, mist, short waves, spray and color response differ from the custom film renderer. Water deformation blur is disabled on the jet object so recycled droplets cannot streak across the frame. The first Blender project in `film/` is unchanged.
+
 ## Delivery
 
 ```sh

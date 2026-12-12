@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Pack geometry, sound and the per-frame animation into one portable scene.
+# Run make scene and make -f cinema/build.mk cinema first on a fresh checkout.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+mkdir -p out/editing
+for input in out/{pillars,vaults,shores,fountain,garden}.tri out/fountain.drive out/cinema/{canopy,court,skiff}.tri audio/mix.wav; do
+    if [[ ! -s "$input" ]]; then
+        echo "Missing $input. Build the two sets and prepare the soundtrack first." >&2
+        exit 1
+    fi
+done
+g++ -std=c++20 -O3 -march=native -ffast-math -fopenmp -Wall -I.deps/usr/include \
+    -iquote cinema -iquote renderer tools/export_flow.cpp -l:libembree4.so.4 -o out/editing/export_flow
+out/editing/export_flow >out/editing/flow.tmp
+mv out/editing/flow.tmp out/editing/flow.bin
+blender -b --factory-startup --python-exit-code 1 -t 2 -P tools/cinema_scene.py
+blender -b out/Lacuna-Cinema.blend --python-exit-code 1 -t 2 -P tools/check_cinema.py

@@ -10,7 +10,7 @@ The [screening copy](film/Lacuna.mp4) plays without Blender. Open [the editable 
 
 ## Cinema edition
 
-The [second cut](cinema/README.md) revisits all eight shots with a sunlit courtyard beyond the gate, a reworked skiff, aged metal and stone, animated fountain streams, refracted water and shadows cast through branches above the roof. Its 3,576,926 triangles and new materials render independently of the first cut. The two versions have separate 4K queues.
+The [second cut](cinema/README.md) revisits all eight shots with a sunlit courtyard beyond the gate, a reworked skiff, aged metal and stone, animated fountain streams, refracted water and shadows cast through branches above the roof. Its 3,576,926 triangles and new materials render independently of the first cut. The two versions have separate 4K queues. [Build the editable cinema scene](cinema/README.md#editable-blender-scene) to explore the new geometry and all 960 fountain poses in Blender.
 
 ## The draw
 
