@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Start full opus production on the completion event of the first render.
+# flock releases each dependency before any subsequent render is launched.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+mkdir -p out/opus/master
+exec 8>out/opus/transition.lock
+flock -n 8 || exit 0
+if [[ -f out/Lacuna-Opus-4K.mp4 ]]; then exit 0; fi
+echo "$(date -u +%FT%TZ) Linked opus production to the first master's completion."
+flock -s out/master/queue.lock true
+if [[ ! -s out/Lacuna-4K.mp4 ]]; then
+    echo "$(date -u +%FT%TZ) The first queue ended without its verified film."
+    exit 1
+fi
+flock -s out/opus/first-look.lock true
+flock -s out/opus/master/queue.lock true
+echo "$(date -u +%FT%TZ) Starting the remaining opus frames."
+exec python3 -u opus/master.py

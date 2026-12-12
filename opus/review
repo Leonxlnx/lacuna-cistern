@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# Resumable per-shot renderer. Uses lossless concatenation after encoding each shot.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+# Review the complete performance at lower resolution before the native
+# master is finished. Use the same frozen scene, cameras and 150° shutter.
+w=1536
+spp=8
+quality=2
+name=Lacuna-Opus-review
+h=$((w*7/16))
+unset OPUS_STUDY OPUS_FRAMES PARTIAL_SCENE NO_FADE
+master=out/opus/master
+[[ -s $master/manifest.json && -x $master/engine ]]
+id=$(sha256sum "$master/manifest.json" | cut -c1-10)
+root="out/opus/review-$id"
+mkdir -p "$root"
+exec 9>out/opus/review.lock
+flock -n 9 || exit 0
+if [[ -f "out/$name.mp4" ]]; then
+    python3 tools/verify.py movie "out/$name.mp4"
+    exit 0
+fi
+cuts=(0 96 192 288 480 624 720 792 960)
+: > "$root/concat.txt"
+for ((i=0;i<8;i++)); do
+    a=${cuts[i]}
+    b=${cuts[i+1]}
+    clip=$root/${i}.mp4
+    echo "file '$i.mp4'" >> "$root/concat.txt"
+    if [[ -f $clip ]]; then
+        python3 tools/verify.py block "$clip" "$a" "$((b-a))" && continue
+    fi
+    echo "Rendering $a–$((b-1))  $(date -u)"
+    "$master/engine" "$w" "$h" "$spp" "$a" "$b" 1 "$quality" 2>"$root/$i.log" |
+        ffmpeg -y -v error -f rawvideo -video_size "${w}x${h}" -pixel_format rgb24 -framerate 24 -i pipe:0 \
+        -vf scale=out_color_matrix=bt709:flags=accurate_rnd+full_chroma_int,format=yuv420p \
+        -colorspace bt709 -color_trc bt709 -color_primaries bt709 -c:v libx264 -preset fast -crf 15 -threads 2 "$root/$i.tmp.mp4"
+    python3 tools/verify.py block "$root/$i.tmp.mp4" "$a" "$((b-a))"
+    mv "$root/$i.tmp.mp4" "$clip"
+done
+ffmpeg -v error -y -f concat -safe 0 -i "$root/concat.txt" -i audio/mix.wav \
+    -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 256k -movflags +faststart \
+    -metadata title="Lacuna · Opus review" -metadata comment="$(cat audio/credit.txt)" "$root/mux.mp4"
+python3 tools/verify.py movie "$root/mux.mp4"
+mv "$root/mux.mp4" "out/$name.mp4"
+echo "Verified out/$name.mp4 at $(date -u)"

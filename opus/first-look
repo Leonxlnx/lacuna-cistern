@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Queue eight full-quality proofs, then review the entire animation in sequence.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+mkdir -p out/opus
+exec 8>out/opus/first-look.lock
+flock -n 8 || exit 0
+python3 -u opus/master.py --proofs
+[[ -f out/opus/master/frame-0861.json && ! -f out/Lacuna-Opus-4K.mp4 ]] || exit 0
+exec opus/review
