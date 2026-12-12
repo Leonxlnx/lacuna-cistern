@@ -2,11 +2,11 @@
 
 An empty skiff drifts beneath a Roman vault. Beyond it, six lions pour water from a clock that measures the movement of the heavens.
 
-[**Watch with sound · 9.6 MB**](https://github.com/Leonxlnx/lacuna-cistern/blob/main/film/Lacuna-GitHub.mp4?raw=true)  ·  [Original quality · 41 MB](https://github.com/Leonxlnx/lacuna-cistern/blob/main/film/Lacuna.mp4?raw=true)  ·  [Blender project](film/Lacuna.blend)
+[**Watch Opus with sound · 77.3 MB**](https://github.com/Leonxlnx/lacuna-cistern/blob/main/film/Lacuna-Opus-GitHub.mp4?raw=true) · [Original film](#original-edition) · [Explore the scene](opus/README.md)
 
-[![Lacuna, the complete 40-second original film in a silent loop](film/Lacuna.webp)](https://github.com/Leonxlnx/lacuna-cistern/blob/main/film/Lacuna-GitHub.mp4?raw=true)
+[![Lacuna · Opus. The full 40-second review plays in a silent loop.](film/Lacuna-Opus.webp)](https://github.com/Leonxlnx/lacuna-cistern/blob/main/film/Lacuna-Opus-GitHub.mp4?raw=true)
 
-The original film loops silently here. Both MP4s play all eight shots at 24 fps with 48 kHz stereo sound. If GitHub downloads the file, open it in your video player.
+This silent loop shows all eight shots of **Opus**. Open the MP4 for the 1536 × 672 review at 24 fps with stereo sound. If GitHub downloads the file, open it in your video player.
 
 Music from [“Memories Of Stone” by Scott Buckley](https://www.scottbuckley.com.au/library/memories-of-stone/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Full audio credits](audio/CREDITS.md)
 
@@ -18,11 +18,20 @@ The [latest scene](opus/README.md) contains 15,837,320 modeled triangles. Its te
 
 ## Original edition
 
+[**Watch with sound · 9.6 MB**](https://github.com/Leonxlnx/lacuna-cistern/blob/main/film/Lacuna-GitHub.mp4?raw=true)  ·  [Original quality · 41 MB](https://github.com/Leonxlnx/lacuna-cistern/blob/main/film/Lacuna.mp4?raw=true)  ·  [Blender project](film/Lacuna.blend)
+
+<details>
+<summary>Watch the original 40-second silent loop</summary>
+
+[![Lacuna, the complete 40-second original film in a silent loop](film/Lacuna.webp)](https://github.com/Leonxlnx/lacuna-cistern/blob/main/film/Lacuna-GitHub.mp4?raw=true)
+
+</details>
+
 The [screening copy](film/Lacuna.mp4) plays without Blender. Open [the editable scene](film/Lacuna.blend) in Blender 4.3 or later to explore. Press **Shift + Left Arrow** to return to the water gate and **Space** to play. Use **Numpad 0** to exit the camera and **Shift + `** to fly. The packed scene also contains the soundtrack. The source-only archive omits the screening files and packed scene.
 
 ## Cinema edition
 
-The [second cut](cinema/README.md) revisits all eight shots with a sunlit courtyard beyond the gate, a reworked skiff, aged metal and stone, animated fountain streams, refracted water and shadows cast through branches above the roof. Its 3,576,926 triangles and new materials render independently of the first cut. The two versions have separate 4K queues. [Build the editable cinema scene](cinema/README.md#editable-blender-scene) to explore the new geometry and all 960 fountain poses in Blender.
+The [Cinema scene](cinema/README.md) revisits all eight shots with a sunlit courtyard beyond the gate, a reworked skiff, aged metal and stone, animated fountain streams, refracted water and shadows cast through branches above the roof. Its 3,576,926 triangles and new materials render independently of the first cut. Eight 4K frames from Cinema provide a comparison with Opus, one from each shot. [Build the editable cinema scene](cinema/README.md#editable-blender-scene) to explore the new geometry and all 960 fountain poses in Blender.
 
 ## The draw
 
