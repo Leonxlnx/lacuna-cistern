@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+if [[ ! -s out/Lacuna-Cinema.blend ]]; then tools/build-cinema-blend; fi
+blender -b out/Lacuna-Cinema.blend --python-exit-code 1 -t 2 -P opus/edit.py
+blender -b out/Lacuna-Opus.blend --python-exit-code 1 -t 2 -P opus/check_edit.py
