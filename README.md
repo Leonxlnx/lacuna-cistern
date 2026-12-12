@@ -2,17 +2,23 @@
 
 An empty skiff drifts beneath a Roman vault. Beyond it, six lions pour water from a clock that measures the movement of the heavens.
 
-![The Opus fountain, lamps and loggias](docs/opus-377.jpg)
+[**Watch with sound · 9.6 MB**](https://github.com/Leonxlnx/lacuna-cistern/blob/main/film/Lacuna-GitHub.mp4?raw=true)  ·  [Original quality · 41 MB](https://github.com/Leonxlnx/lacuna-cistern/blob/main/film/Lacuna.mp4?raw=true)  ·  [Blender project](film/Lacuna.blend)
 
-**A 40-second film in eight shots** · 24 frames per second · 48 kHz stereo
+[![Lacuna, the complete 40-second original film in a silent loop](film/Lacuna.webp)](https://github.com/Leonxlnx/lacuna-cistern/blob/main/film/Lacuna-GitHub.mp4?raw=true)
+
+The original film loops silently here. Both MP4s play all eight shots at 24 fps with 48 kHz stereo sound. If GitHub downloads the file, open it in your video player.
+
+Music from [“Memories Of Stone” by Scott Buckley](https://www.scottbuckley.com.au/library/memories-of-stone/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Full audio credits](audio/CREDITS.md)
 
 ## Opus edition
 
-The [latest scene](opus/README.md) contains 15,837,320 modeled triangles. Its ten new sets include a clock with fourteen independently driven wheels, a submerged mosaic, a water garden, a pair of arcaded galleries and a decorated skiff. All eight cameras follow the same paths across the three editions. The Opus project, review film and 4K master are built in `out/`. The cover above is a 1536 × 672 camera study.
+![The Opus fountain, lamps and loggias](docs/opus-377.jpg)
+
+The [latest scene](opus/README.md) contains 15,837,320 modeled triangles. Its ten new sets include a clock with fourteen independently driven wheels, a submerged mosaic, a water garden, a pair of arcaded galleries and a decorated skiff. All eight cameras follow the same paths across the three editions. The Opus project, review film and 4K master are built in `out/`. The still above is a 1536 × 672 camera study.
 
 ## Original edition
 
-The [screening copy](film/Lacuna.mp4) plays without Blender. Open [the editable scene](film/Lacuna.blend) in Blender 4.3 or later to explore. Press **Shift + Left Arrow** to return to the water gate and **Space** to play. Use **Numpad 0** to exit the camera and **Shift + `** to fly. The packed scene also contains the soundtrack. The source-only archive omits both binaries.
+The [screening copy](film/Lacuna.mp4) plays without Blender. Open [the editable scene](film/Lacuna.blend) in Blender 4.3 or later to explore. Press **Shift + Left Arrow** to return to the water gate and **Space** to play. Use **Numpad 0** to exit the camera and **Shift + `** to fly. The packed scene also contains the soundtrack. The source-only archive omits the screening files and packed scene.
 
 ## Cinema edition
 

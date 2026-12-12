@@ -1,5 +1,6 @@
 film/*.blend binary
 film/*.mp4 binary
+film/*.webp binary
 audio/*.wav binary
 audio/clips/*.mp3 binary
 docs/*.jpg binary
