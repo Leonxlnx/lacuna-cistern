@@ -8,6 +8,10 @@ An empty skiff drifts beneath a Roman vault. Beyond it, six lions pour water fro
 
 The [screening copy](film/Lacuna.mp4) plays without Blender. Open [the editable scene](film/Lacuna.blend) in Blender 4.3 or later to explore. Press **Shift + Left Arrow** to return to the water gate and **Space** to play. Use **Numpad 0** to exit the camera and **Shift + `** to fly. The packed scene also contains the soundtrack. The source-only archive omits both binaries.
 
+## Cinema edition
+
+The [second cut](cinema/README.md) revisits all eight shots with a sunlit courtyard beyond the gate, a reworked skiff, aged metal and stone, animated fountain streams, refracted water and shadows cast through branches above the roof. Its 3,576,926 triangles and new materials render independently of the first cut. The two versions have separate 4K queues.
+
 ## The draw
 
 [50 settings](choice/worlds.txt) and a [single-draw script](choice/draw.py) were committed before selection. Python's `secrets.randbelow(50)` picked [entry 18](choice/result.json), “A vast underground reservoir with Roman arches and islands of light.” The result records the SHA-256 digest of the candidate list. Running `python3 choice/draw.py` again checks that digest and prints the recorded result.
