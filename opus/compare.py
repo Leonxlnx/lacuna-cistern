@@ -28,7 +28,7 @@ def details():
         ('gearwork','Polar drive','Two trains of enamelled gear wheels travel with the outer cage.'),
         ('fringe','Woven border','Fine threads cross the skiff rail, above the waterline.'),
         ('dolphin','Marble carving','A carved dolphin carries the shell under the fountain rim.'),
-        ('tesserae','Vault mosaic','Small glass and stone tiles follow the curve of the skylight.'),
+        ('rosette','Vault mosaic','A fixed camera and a smaller aperture reveal the individual tiles around the skylight.'),
     ]
     if not all(Path('out/opus',title+'.png').is_file() for title,_,_ in plates):
         return ''

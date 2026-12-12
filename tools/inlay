@@ -7,8 +7,9 @@ unset OPUS_STUDY PARTIAL_SCENE NO_FADE OPUS_FRAMES
 awk '/^int main\(/{exit} {print}' out/opus/src/main.cpp >out/opus/exposure.h
 g++ -std=c++20 -ffast-math -O3 -march=native -fopenmp -Wall -I.deps/usr/include \
   -iquote out/opus -iquote out/opus/src -iquote renderer tools/inlay.cpp -l:libembree4.so.4 -o out/opus/inlay
-out/opus/inlay
-for name in gearwork fringe dolphin tesserae; do
+out/opus/inlay "$@"
+for name in gearwork fringe dolphin rosette; do
+    if [[ -n ${1:-} && $name != "$1" ]]; then continue; fi
     ffmpeg -threads 1 -v error -y -i out/opus/"$name".ppm -frames:v 1 -threads 1 out/opus/"$name".png
     python3 tools/verify.py still out/opus/"$name".png
 done

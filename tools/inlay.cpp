@@ -4,15 +4,18 @@
 #include "exposure.h"
 
 struct Window{ int frame,cx,cy; const char *name; };
-int main(){
+int main(int argc,char **argv){
     constexpr int sw=6144,sh=2688,width=864,height=504,spp=24;
     // Centers use coordinates of the 1536 by 672 viewfinder.
     const Window windows[]={{526,645,546,"gearwork"}, {228,473,463,"fringe"},
-                            {377,669,494,"dolphin"}, {744,539,210,"tesserae"}};
+                            {377,669,494,"dolphin"}, {744,760,177,"rosette"}};
     quality=2;
     omp_set_num_threads(4);
     init();initFillets();initFlows();
+    bool rendered=false;
     for(auto window: windows){
+        if(argc>1&&string(argv[1])!=window.name)continue;
+        rendered=true;
         W=sw;Ht=sh;
         const int no=window.frame;
         const int x0=4*window.cx-width/2, y0=4*window.cy-height/2;
@@ -23,6 +26,16 @@ int main(){
         Camera cam=rays.front().c;
         img.resize(width*height);temp.resize(width*height);
         zdepth.resize(width*height);stats.assign(width*height,{});
+        // In the upward shot the camera rolls and focuses through the oculus.
+        // Lock off the study camera and stop down to resolve the mosaic.
+        if(no==744){
+            cam.aperture*=.08f;
+            cam.exposure*=1.28f;
+            for(auto& ray:rays){
+                ray.c=cam;
+                ray.lensU*=.08f;ray.lensV*=.08f;
+            }
+        }
         double startCPU=cpu();
         #pragma omp parallel for schedule(dynamic,2)
         for(int y=0;y<height;y++)for(int x=0;x<width;x++){
@@ -54,5 +67,5 @@ int main(){
         if(!pic)return 2;
         cerr<<window.name<<"  frame "<<no<<"  "<<spp<<" spp  "<<traced<<" CPU s\n";
     }
-    return 0;
+    return rendered?0:3;
 }

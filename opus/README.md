@@ -43,7 +43,7 @@ For a quick study, run `WIDTH=1536 SAMPLES=8 TAG=proof opus/proof 377 526`. With
 
 ### Close studies
 
-After the scene build, run `tools/inlay` for four 864 × 504 stills of the gear train, rug, fountain supports and vault. Each pixel is traced directly through the film lens at 24 samples per pixel on a 6144 × 2688 camera grid. The tool computes only the four windows. The studies share the camera exposure, reflections, depth of field, moving geometry and color treatment of the film. They omit particle overlays, grain and lens diffusion so the underlying surfaces can be inspected.
+After the scene build, run `tools/inlay` for four 864 × 504 stills of the gear train, rug, fountain supports and vault. Each pixel is traced directly through the film lens at 24 samples per pixel on a 6144 × 2688 camera grid. The tool computes only the four windows. The first three studies use the moving film camera and its lens settings. For the mosaic, the camera is locked to the start of the exposure, with a smaller aperture and a 28 percent increase in exposure to reveal the colored stone. Run `tools/inlay rosette` to recreate that view alone. They omit particle overlays, grain and lens diffusion so the underlying surfaces can be inspected.
 
 Run `python3 opus/compare.py` after the studies to include the four lossless images under the shot comparison. The viewer works offline. Use the edition controls to compare the same detail, click **2×** or **4×** to enlarge the displayed image, and drag to pan. Magnifying a study in the viewer does not add samples.
 
