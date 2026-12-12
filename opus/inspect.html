@@ -1,0 +1,26 @@
+<style>
+#mask{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#mask #first{clip-path:none}
+figure img{transform-origin:var(--x,50%) var(--y,50%);transform:scale(var(--z,1));pointer-events:none}
+figure[data-pan=true] input{cursor:grab;touch-action:none}
+figure[data-pan=true] input:active{cursor:grabbing}
+figure[data-edge=true] i{display:none}
+#compare{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#compare [role=group]{display:flex;align-items:center;gap:1.2em}
+#compare button{font-size:.92em;line-height:1.45}
+#help{padding-top:14px;font-size:.92em}
+@media(max-width:680px){#compare [role=group]{gap:.8em}#compare button{font-size:13px}}
+</style>
+<section id="compare" aria-label="Compare editions">
+<div role="group" aria-label="Show edition">
+<button data-show="100">Cinema only</button>
+<button data-show="50">Split</button>
+<button data-show="0">Opus only</button>
+</div>
+<div role="group" aria-label="Zoom">
+<button data-zoom="1" aria-pressed="true">Fit</button>
+<button data-zoom="2">2×</button>
+<button data-zoom="4">4×</button>
+</div>
+</section>
+<p id="help" aria-live="polite">Drag across the shot or use the arrow keys to move the divider.</p>

@@ -47,6 +47,10 @@ def build():
               .replace('Shot comparison','Cinema &nbsp; / &nbsp; Opus')
               .replace('value="42"','value="30"').replace('--split:42%','--split:30%')
               .replace('main{width:min(94vw,1536px);','main{width:min(94vw,2000px);'))
+        controls=Path('opus/inspect.html').read_text()
+        script=Path('opus/inspect.js').read_text()
+        html=html.replace('<p>Drag across the shot or use the arrow keys to move the divider.</p>',controls)
+        html=html.replace('select(0);', script+'\nselect(0);')
         tmp.write_text(html.replace('__SHOTS__',json.dumps(data,separators=(',',':'))))
         tmp.replace(dest)
     if len(originals)==8:
